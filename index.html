@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="NanoStudio — мобільна студія відеомонтажу.">
+  <title>NanoStudio — Video Editor</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/nano-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NanoStudio">
+        <span class="brand-mark">N</span><span>NANO<span class="brand-light">STUDIO</span></span>
+      </a>
+      <div class="top-actions">
+        <span class="save-state" id="saveState">● Автозбереження</span>
+        <button class="icon-btn" id="settingsBtn" title="Налаштування">⚙</button>
+        <button class="primary-btn compact" id="exportTop">Експорт ↗</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <button class="nav-item active" data-tab="editor"><span>◫</span> Редактор</button>
+        <button class="nav-item" data-tab="media"><span>▧</span> Медіа</button>
+        <button class="nav-item" data-tab="effects"><span>✧</span> Ефекти</button>
+        <button class="nav-item" data-tab="audio"><span>♫</span> Аудіо</button>
+        <button class="nav-item" data-tab="text"><span>T</span> Текст</button>
+        <button class="nav-item" data-tab="ai"><span>✦</span> Nano Smart</button>
+        <div class="sidebar-bottom"><span class="online-dot"></span> Локальний проєкт</div>
+      </aside>
+
+      <section class="editor-area">
+        <div class="project-bar">
+          <div><span class="eyebrow">ПОТОЧНИЙ ПРОЄКТ</span><input id="projectName" class="project-name" value="Мій перший проєкт" aria-label="Назва проєкту"></div>
+          <div class="project-actions"><button class="ghost-btn" id="smartEdit">✦ Автомонтаж</button><button class="ghost-btn" id="newProject">＋ Новий</button><button class="ghost-btn" id="importBtn">＋ Імпорт</button><input id="fileInput" type="file" accept="video/*,image/*,audio/*" multiple hidden></div>
+        </div>
+
+        <div class="editor-grid">
+          <section class="preview-column">
+            <div class="preview-toolbar">
+              <span class="eyebrow">ПЕРЕГЛЯД</span>
+              <div class="ratio-control"><button class="ratio active" data-ratio="9:16">9:16</button><button class="ratio" data-ratio="16:9">16:9</button><button class="ratio" data-ratio="1:1">1:1</button><button class="ratio" data-ratio="4:5">4:5</button></div>
+            </div>
+            <div class="preview-stage" id="previewStage">
+              <canvas id="previewCanvas" width="720" height="1280"></canvas>
+              <div class="preview-empty" id="previewEmpty"><div class="empty-icon">▶</div><strong>Твоя історія починається тут</strong><span>Імпортуй відео або фото, щоб почати монтаж</span><button class="primary-btn" id="emptyImport">＋ Додати медіа</button></div>
+              <div class="preview-overlay-label" id="previewLabel"></div>
+            </div>
+            <div class="transport">
+              <button class="transport-btn" id="toStart" title="На початок">|◀</button>
+              <button class="play-btn" id="playBtn" title="Відтворити">▶</button>
+              <button class="transport-btn" id="toEnd" title="У кінець">▶|</button>
+              <span class="timecode" id="timecode">00:00.00 / 00:00.00</span>
+              <span class="preview-quality">ПРЕВ'Ю · HD</span>
+            </div>
+          </section>
+
+          <aside class="inspector" id="inspector">
+            <div class="inspector-head"><span class="eyebrow">ІНСПЕКТОР</span><span class="tiny-pill">NANO TOOLS</span></div>
+            <div class="inspector-content" id="inspectorContent">
+              <div class="inspector-empty"><div class="sparkle">✦</div><strong>Обери кліп</strong><span>Параметри вибраного фрагмента з'являться тут.</span></div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="timeline-panel">
+          <div class="timeline-head">
+            <div class="timeline-title"><strong>Таймлайн</strong><span class="tiny-pill" id="clipCount">0 КЛІПІВ</span></div>
+            <div class="timeline-tools"><button class="tool-btn" id="undoBtn" title="Скасувати">↶</button><button class="tool-btn" id="redoBtn" title="Повторити">↷</button><span class="tool-separator"></span><button class="tool-btn" id="zoomOut">−</button><span id="zoomLabel">100%</span><button class="tool-btn" id="zoomIn">＋</button></div>
+          </div>
+          <div class="timeline-ruler" id="timelineRuler"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span><span>00:20</span><span>00:25</span></div>
+          <div class="timeline-scroll" id="timelineScroll">
+            <div class="track-row"><div class="track-label"><span>▣</span> ВІДЕО</div><div class="track-lane" id="videoTrack"><div class="track-placeholder">Перетягни сюди відео або натисни «Імпорт»</div></div></div>
+            <div class="track-row"><div class="track-label"><span>T</span> ТЕКСТ</div><div class="track-lane text-lane" id="textTrack"><div class="track-placeholder">Текстові шари</div></div></div>
+            <div class="track-row"><div class="track-label"><span>♫</span> АУДІО</div><div class="track-lane audio-lane" id="audioTrack"><div class="track-placeholder">Додай власний звук</div></div></div>
+            <div class="playhead" id="playhead"><i></i></div>
+          </div>
+          <div class="timeline-footer"><span>Підказка: перетягуй кліпи, щоб змінити порядок</span><span id="durationLabel">Тривалість: 00:00</span></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="exportModal" hidden><section class="modal"><button class="modal-close" data-close="exportModal">×</button><span class="eyebrow">ФІНАЛЬНИЙ РЕНДЕР</span><h2>Експорт відео</h2><p class="muted">Збережи результат на пристрій. Доступні параметри залежать від браузера.</p><div class="form-grid"><label>Роздільна здатність<select id="exportResolution"><option value="720">720p HD</option><option value="1080" selected>1080p Full HD</option></select></label><label>Частота кадрів<select id="exportFps"><option>24</option><option selected>30</option><option>60</option></select></label><label>Формат<select id="exportFormat"><option value="webm">WebM</option></select></label></div><div class="export-progress"><div id="exportProgressBar"></div></div><div class="export-status" id="exportStatus">Готовий до експорту</div><button class="primary-btn full" id="startExport">Почати експорт</button></section></div>
+  <div class="modal-backdrop" id="settingsModal" hidden><section class="modal"><button class="modal-close" data-close="settingsModal">×</button><span class="eyebrow">NANOSTUDIO</span><h2>Налаштування</h2><label class="setting-row"><span>Автозбереження проєкту</span><input type="checkbox" id="autosaveToggle" checked></label><label class="setting-row"><span>Тема інтерфейсу</span><select id="themeSelect"><option value="dark">Темна</option><option value="light">Світла</option></select></label><p class="muted small">Проєкти зберігаються локально в цьому браузері. Для перенесення медіафайлів між пристроями потрібне окреме хмарне сховище.</p></section></div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

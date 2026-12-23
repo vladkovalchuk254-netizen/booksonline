@@ -1,0 +1,9 @@
+{
+  "name": "NanoStudio",
+  "short_name": "NanoStudio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090a10",
+  "theme_color": "#090a10",
+  "icons": [{"src":"assets/nano-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
